@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SistemaTriaje" default="jar" basedir=".">
+    <description>Proyecto Java Swing para Apache NetBeans, sin dependencias externas.</description>
+    <property file="nbproject/project.properties"/>
+    <target name="init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" release="8"
+               encoding="UTF-8" includeantruntime="false" debug="true">
+            <classpath path="${build.classes.dir}"/>
+        </javac>
+    </target>
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest><attribute name="Main-Class" value="${main.class}"/></manifest>
+        </jar>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath path="${build.classes.dir}"/>
+        </java>
+    </target>
+    <target name="test" depends="compile">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${src.dir};${test.src.dir}" destdir="${build.test.classes.dir}" release="8"
+               encoding="UTF-8" includeantruntime="false">
+            <classpath path="${build.classes.dir}"/>
+        </javac>
+        <java classname="triaje.PruebasTriaje" fork="true" failonerror="true">
+            <jvmarg value="-Djava.awt.headless=true"/>
+            <classpath path="${build.test.classes.dir}"/>
+        </java>
+    </target>
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="rebuild" depends="clean,jar"/>
+    <target name="compile-single" depends="compile"/>
+    <target name="run-single" depends="compile">
+        <java classname="${run.class}" fork="true" failonerror="true">
+            <classpath path="${build.classes.dir}"/>
+        </java>
+    </target>
+    <target name="javadoc" depends="init">
+        <javadoc sourcepath="${src.dir}" destdir="${dist.dir}/javadoc" encoding="UTF-8"
+                 docencoding="UTF-8" charset="UTF-8" failonerror="true"/>
+    </target>
+</project>
