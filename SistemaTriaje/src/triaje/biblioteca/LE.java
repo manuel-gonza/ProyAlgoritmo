@@ -1,11 +1,11 @@
-package pvt.notariacorvetto.biblioteca;
+package triaje.biblioteca;
 
 import java.util.concurrent.CancellationException;
 import javax.swing.JOptionPane;
 
 /**
  * Librería de lectura/escritura basada en LE.doc proporcionado (autor original: DJL).
- * Se conserva el paquete y sus métodos públicos. Adaptaciones: cancelar devuelve
+ * Se conservan sus métodos públicos en el paquete triaje.biblioteca. Adaptaciones: cancelar devuelve
  * null en leerString; las lecturas primitivas lanzan CancellationException;
  * validación iterativa para evitar recursión ilimitada y acceso a cadenas vacías.
  */

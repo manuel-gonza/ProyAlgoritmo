@@ -13,7 +13,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import pvt.notariacorvetto.biblioteca.LE;
+import triaje.biblioteca.LE;
 import triaje.modelo.Paciente;
 import triaje.modelo.Prioridad;
 import triaje.servicio.ServicioTriaje;
@@ -30,6 +30,7 @@ public final class VentanaTriaje extends JFrame {
     private final JComboBox<Prioridad> prioridad = new JComboBox<>(Prioridad.values());
     private final DefaultTableModel modeloEspera = crearModelo();
     private final DefaultTableModel modeloHistorial = crearModelo();
+    private final DefaultTableModel modeloRegistrados = crearModelo();
     private final JLabel resumen = new JLabel();
     private final JLabel siguiente = new JLabel();
     private final JLabel estado = new JLabel("Listo. Registre un paciente o cargue la demostración.");
@@ -139,6 +140,7 @@ public final class VentanaTriaje extends JFrame {
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("En espera", crearTabla(modeloEspera));
         pestanas.addTab("Atendidos (último primero)", crearTabla(modeloHistorial));
+        pestanas.addTab("Registrados por DNI", crearTabla(modeloRegistrados));
         panel.add(pestanas, BorderLayout.CENTER);
 
         JPanel acciones = new JPanel(new GridLayout(2, 1, 0, 4));
@@ -225,6 +227,7 @@ public final class VentanaTriaje extends JFrame {
     private void actualizar(String mensaje) {
         llenar(modeloEspera, servicio.getEspera());
         llenar(modeloHistorial, servicio.getHistorial());
+        llenar(modeloRegistrados, servicio.getRegistradosPorDni());
         resumen.setText("En espera: " + servicio.getCantidadEspera() + "     |     Atendidos: "
                 + servicio.getCantidadAtendidos() + "     |     Registrados: " + servicio.getCantidadRegistrados());
         int[] cantidades = servicio.contarPorPrioridad();
