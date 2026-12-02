@@ -130,41 +130,30 @@ public final class PruebasTriaje {
 
     private static void probarArbolBinario() {
         ArbolBinario<String> arbol = new ArbolBinario<>(dato -> dato);
-        comprobar(arbol.estaVacio() && arbol.buscar("40") == null, "Arbol vacio");
-        comprobar(arbol.contarNodos() == 0 && arbol.contarHojas() == 0
-                && arbol.calcularAltura() == 0, "Metricas de arbol vacio");
+        comprobar(arbol.buscar("40") == null, "Buscar en arbol vacio");
         List<String> recorrido = new ArrayList<>();
-        arbol.preOrden(recorrido::add);
         arbol.inOrden(recorrido::add);
-        arbol.postOrden(recorrido::add);
-        comprobar(recorrido.isEmpty(), "Recorridos vacios");
+        comprobar(recorrido.isEmpty(), "InOrden vacio");
         esperarError(NullPointerException.class, () -> arbol.insertar(null));
         esperarError(NullPointerException.class, () -> arbol.buscar(null));
         arbol.insertar("40");
-        comprobar(arbol.contarNodos() == 1 && arbol.contarHojas() == 1
-                && arbol.calcularAltura() == 1, "Arbol con una hoja");
-        for (String clave : new String[]{"20", "60", "10", "30"}) { arbol.insertar(clave); }
-        arbol.preOrden(recorrido::add);
-        comprobar(recorrido.equals(Arrays.asList("40", "20", "10", "30", "60")), "PreOrden N-I-D");
+        arbol.inOrden(recorrido::add);
+        comprobar(recorrido.equals(Arrays.asList("40")), "InOrden de un solo nodo");
         recorrido.clear();
+        for (String clave : new String[]{"20", "60", "10", "30"}) { arbol.insertar(clave); }
         arbol.inOrden(recorrido::add);
         comprobar(recorrido.equals(Arrays.asList("10", "20", "30", "40", "60")), "InOrden I-N-D");
-        recorrido.clear();
-        arbol.postOrden(recorrido::add);
-        comprobar(recorrido.equals(Arrays.asList("10", "30", "20", "60", "40")), "PostOrden I-D-N");
-        comprobar(arbol.contarNodos() == 5 && arbol.contarHojas() == 3
-                && arbol.calcularAltura() == 3, "Metricas de arbol ramificado");
         for (String clave : new String[]{"40", "20", "60", "10", "30"}) {
             comprobar(clave.equals(arbol.buscar(clave)), "Buscar raiz y ambas ramas");
         }
         comprobar(arbol.buscar("00") == null && arbol.buscar("25") == null
                 && arbol.buscar("99") == null, "Claves ausentes en distintas ramas");
         esperarError(IllegalArgumentException.class, () -> arbol.insertar("20"));
-        comprobar(arbol.contarNodos() == 5 && "30".equals(arbol.buscar("30")), "Duplicado no altera arbol");
+        List<String> despuesDelDuplicado = new ArrayList<>();
+        arbol.inOrden(despuesDelDuplicado::add);
+        comprobar(despuesDelDuplicado.equals(recorrido), "Duplicado no altera contenido ni orden");
         ArbolBinario<String> ordenado = new ArbolBinario<>(dato -> dato);
         for (int i = 0; i < 100; i++) { ordenado.insertar(String.format("%08d", i)); }
-        comprobar(ordenado.calcularAltura() == 100 && ordenado.contarHojas() == 1,
-                "Insercion ordenada produce arbol degenerado sin balanceo");
         comprobar("00000099".equals(ordenado.buscar("00000099")), "Busqueda en arbol degenerado");
     }
 

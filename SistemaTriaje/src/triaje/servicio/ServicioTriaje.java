@@ -7,7 +7,7 @@ import triaje.estructuras.Pila;
 import triaje.modelo.Paciente;
 import triaje.modelo.Prioridad;
 
-/** Reglas independientes de Swing, para poder probarlas sin abrir ventanas. */
+//Reglas independientes de Swing, para poder probarlas sin abrir ventanas
 public final class ServicioTriaje {
     private final Cola<Paciente> espera = new ColaPrioridad<>();
     private final Pila<Paciente> historial = new Pila<>();
@@ -90,10 +90,10 @@ public final class ServicioTriaje {
         if (getCantidadRegistrados() != 0) {
             throw new IllegalStateException("La demostración solo se carga en una sesión vacía.");
         }
-        registrar("40000001", "Ana Demo", 25, "Caso de demostración A", Prioridad.NIVEL_3);
-        registrar("20000002", "Luis Demo", 40, "Caso de demostración B", Prioridad.NIVEL_1);
-        registrar("60000003", "Marta Demo", 32, "Caso de demostración C", Prioridad.NIVEL_2);
-        registrar("10000004", "José Demo", 19, "Caso de demostración D", Prioridad.NIVEL_1);
-        registrar("30000005", "Rosa Demo", 50, "Caso de demostración E", Prioridad.NIVEL_5);
+        registrar("40000001", "Ana ", 25, "Caso A", Prioridad.NIVEL_3);
+        registrar("20000002", "Luis ", 40, "Caso B", Prioridad.NIVEL_1);
+        registrar("60000003", "Marta ", 32, "Caso C", Prioridad.NIVEL_2);
+        registrar("10000004", "José ", 19, "Caso D", Prioridad.NIVEL_1);
+        registrar("30000005", "Rosa ", 50, "Caso E", Prioridad.NIVEL_5);
     }
 }

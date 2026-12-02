@@ -1,6 +1,6 @@
 package triaje.estructuras;
 
-/** Nodo de la PPT: dato y referencias a los dos hijos. Enlaces internos. */
+
 final class NodoArbol<T> {
     final T dato;
     NodoArbol<T> izquierdo;
@@ -12,7 +12,4 @@ final class NodoArbol<T> {
         this.derecho = null;
     }
 
-    boolean esHoja() {
-        return izquierdo == null && derecho == null;
-    }
 }

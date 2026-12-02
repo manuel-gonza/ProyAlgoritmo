@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/** Historial LIFO mediante nodos propios: la última atención queda en el tope. */
+
 public final class Pila<T> implements Iterable<T> {
     private Nodo<T> tope;
     private int cantidad;

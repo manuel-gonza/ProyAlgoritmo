@@ -1,6 +1,6 @@
 package triaje.modelo;
 
-/** Niveles didácticos; la aplicación no decide una clasificación clínica. */
+
 public enum Prioridad {
     NIVEL_1(1, "Muy alta"), NIVEL_2(2, "Alta"), NIVEL_3(3, "Media"),
     NIVEL_4(4, "Baja"), NIVEL_5(5, "Muy baja");

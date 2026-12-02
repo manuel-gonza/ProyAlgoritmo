@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/** Lista simplemente enlazada ordenada. No utiliza PriorityQueue. */
+
 public final class ColaPrioridad<T extends Comparable<T>> implements Cola<T> {
     private Nodo<T> frente;
     private int cantidad;
